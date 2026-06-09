@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portadas ATEPSA — Direcciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #EDEAE3; }
+  * { box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="covers.jsx"></script>
+<script type="text/babel">
+  const W = 1280, H = 720;
+  function App() {
+    return (
+      <DesignCanvas>
+        <DCSection id="v07" title="07 · Variantes (tu favorita)" subtitle="Misma distribución del 07, documento grande. Claro/oscuro · fondo radar/sello.">
+          <DCArtboard id="v-lr" label="Claro · Radar" width={W} height={H}><C07_LR /></DCArtboard>
+          <DCArtboard id="v-ls" label="Claro · Sello" width={W} height={H}><C07_LS /></DCArtboard>
+          <DCArtboard id="v-dr" label="Oscuro · Radar" width={W} height={H}><C07_DR /></DCArtboard>
+          <DCArtboard id="v-ds" label="Oscuro · Sello" width={W} height={H}><C07_DS /></DCArtboard>
+          <DCArtboard id="v-stack" label="Extra · 3 hojas apiladas" width={W} height={H}><C07_STACK /></DCArtboard>
+          <DCArtboard id="v-split" label="Split · navy + claro" width={W} height={H}><C07_SPLIT /></DCArtboard>
+        </DCSection>
+        <DCSection id="card" title="Documento como tarjeta" subtitle="La captura del PDF flota como papel, con sombra — fiel a tu formato.">
+          <DCArtboard id="c01" label="01 · Institucional" width={W} height={H}><Cover01 /></DCArtboard>
+          <DCArtboard id="c02" label="02 · Split claro" width={W} height={H}><Cover02 /></DCArtboard>
+          <DCArtboard id="c06" label="06 · Sello marca de agua" width={W} height={H}><Cover06 /></DCArtboard>
+          <DCArtboard id="c05" label="05 · Radar / aeronavegación" width={W} height={H}><Cover05 /></DCArtboard>
+          <DCArtboard id="c09" label="09 · Credencial (doc inclinado)" width={W} height={H}><Cover09 /></DCArtboard>
+          <DCArtboard id="c10" label="10 · Minimal" width={W} height={H}><Cover10 /></DCArtboard>
+          <DCArtboard id="c07" label="07 · Claro editorial" width={W} height={H}><Cover07 /></DCArtboard>
+        </DCSection>
+        <DCSection id="bleed" title="Imagen a sangre completa" subtitle="El documento ocupa el borde, sin marco — más editorial y moderno.">
+          <DCArtboard id="c03" label="03 · A sangre" width={W} height={H}><Cover03 /></DCArtboard>
+          <DCArtboard id="c04" label="04 · Diagonal" width={W} height={H}><Cover04 /></DCArtboard>
+          <DCArtboard id="c08" label="08 · Técnica mono" width={W} height={H}><Cover08 /></DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
